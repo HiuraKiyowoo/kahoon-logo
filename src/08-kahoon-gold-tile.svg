@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Kahoon tile K</title>
+  <defs>
+    <linearGradient id="kb" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0" stop-color="#F0E4FF"/><stop offset="0.55" stop-color="#C9A6FF"/><stop offset="1" stop-color="#7C8CFF"/>
+    </linearGradient>
+  </defs>
+  <rect x="42" y="42" width="172" height="172" rx="42" fill="#0A1120"/>
+  <path fill="url(#kb)" d="
+    M84,86 H116 V120 L152,84 L176,104 L144,132 L174,160 L150,182 L116,146 V182 H84 Z"/>
+</svg>

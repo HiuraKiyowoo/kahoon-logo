@@ -1,21 +1,29 @@
 name: Logo Kahoon
 
-# Semua penggambaran logo dikerjakan di GitHub (runner Ubuntu + librsvg), bukan di HP.
-# Setiap push ke main atau dispatch manual menghasilkan:
-#   - PNG 512 dan tangga ukuran 64/32/16 untuk tiap kandidat
-#   - lembar pratinjau (lembar.png) berisi semua kandidat berdampingan
-#   - paket ikon Android siap pasang (mipmap tiap kerapatan + adaptive icon)
-# Artefak bisa diunduh dari halaman run; rilis ringkas menempel di tag tetap `logo-terbaru`.
+# Semua penggambaran logo dikerjakan di GitHub (runner Ubuntu + librsvg), bukan di perangkat.
+# Tiap push ke main atau dispatch manual menghasilkan:
+#   - lembar.png : semua kandidat + tangga ukuran 64/32/16
+#   - ikon.png   : lapisan ikon Android (legacy, adaptive depan, monokrom, bulat)
+#   - ikon-android.zip : paket siap salin ke app/src/main/res/
+# Artefak bisa diunduh dari halaman run; versi ringkas menempel di tag tetap `logo-terbaru`.
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
     inputs:
-      kandidat:
-        description: "SVG yang dipakai untuk paket ikon Android"
+      tanda:
+        description: "SVG tanda (tanpa bingkai) untuk paket ikon"
         required: false
-        default: "src/04-layar-padat.svg"
+        default: "src/09-kahoon-mark-gold.svg"
+      warna:
+        description: "Warna latar adaptive icon (hex)"
+        required: false
+        default: "#0A1120"
+      skala:
+        description: "Skala tanda di kanvas 108dp (0.95 aman untuk mask bulat)"
+        required: false
+        default: "0.95"
 
 permissions:
   contents: write
@@ -24,7 +32,9 @@ jobs:
   gambar:
     runs-on: ubuntu-24.04
     env:
-      KANDIDAT: ${{ github.event.inputs.kandidat || 'src/04-layar-padat.svg' }}
+      TANDA: ${{ github.event.inputs.tanda || 'src/09-kahoon-mark-gold.svg' }}
+      WARNA: ${{ github.event.inputs.warna || '#0A1120' }}
+      SKALA: ${{ github.event.inputs.skala || '0.95' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -34,28 +44,56 @@ jobs:
           sudo apt-get install -y -qq librsvg2-bin
           rsvg-convert --version
 
-      - name: Gambar PNG 512 + tangga ukuran
+      - name: Gambar PNG 512 + tangga ukuran tiap kandidat
         run: |
-          mkdir -p keluaran/512
+          mkdir -p keluaran/512 keluaran/64 keluaran/32 keluaran/16
           for f in src/*.svg; do
             n=$(basename "$f" .svg)
             rsvg-convert -w 512 -h 512 "$f" -o "keluaran/512/$n.png"
             for s in 64 32 16; do
-              mkdir -p "keluaran/$s"
               rsvg-convert -w "$s" -h "$s" "$f" -o "keluaran/$s/$n.png"
             done
           done
-          ls -R keluaran | head -40
 
-      - name: Lembar pratinjau
+      - name: Lembar pratinjau kandidat
         run: |
           python3 tools/lembar.py keluaran/lembar.svg src/*.svg
           rsvg-convert -w 1600 keluaran/lembar.svg -o keluaran/lembar.png
 
-      - name: Paket ikon Android dari kandidat terpilih
+      - name: Paket ikon Android
         run: |
-          test -f "$KANDIDAT"
-          bash tools/bikin-ikon-android.sh "$KANDIDAT" keluaran/android
+          test -f "$TANDA"
+          python3 tools/paket-ikon.py --tanda "$TANDA" --warna "$WARNA" --skala "$SKALA" --keluar keluaran/android
+
+      - name: Lembar lapisan ikon Android
+        run: |
+          python3 tools/lembar.py keluaran/ikon.svg \
+            keluaran/android/awal/ikon-kotak.svg \
+            keluaran/android/awal/lapis-depan.svg \
+            keluaran/android/awal/monokrom.svg \
+            keluaran/android/awal/ikon-bulat.svg
+          rsvg-convert -w 1600 keluaran/ikon.svg -o keluaran/ikon.png
+
+      - name: Periksa hasil (tak boleh kosong)
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+          kurang = [str(p) for p in pathlib.Path("keluaran").rglob("*.png") if p.stat().st_size < 400]
+          if kurang:
+              print("berkas terlalu kecil / kosong:", kurang); sys.exit(1)
+          wajib = [
+              "keluaran/android/mipmap-anydpi-v26/ic_launcher.xml",
+              "keluaran/android/values/colors.xml",
+              "keluaran/android/drawable-xxxhdpi/ic_launcher_foreground.png",
+              "keluaran/android/drawable-xxxhdpi/ic_launcher_monochrome.png",
+              "keluaran/android/drawable-xxxhdpi/ic_stat_kahoon.png",
+          ]
+          hilang = [w for w in wajib if not pathlib.Path(w).is_file()]
+          if hilang:
+              print("hilang:", hilang); sys.exit(1)
+          jumlah = sum(1 for p in pathlib.Path("keluaran").rglob("*") if p.is_file())
+          print("hasil lengkap:", jumlah, "berkas")
+          PY
 
       - name: Unggah artefak
         uses: actions/upload-artifact@v4
@@ -68,16 +106,16 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           {
-            echo "**Kandidat:** $(ls src/*.svg | wc -l) berkas · **paket ikon Android dibuat dari** \`$KANDIDAT\`"
+            echo "**Tanda:** \`$TANDA\` · **latar:** \`$WARNA\` · **skala:** $SKALA"
             echo
-            echo "Berkas di aset ini:"
             echo "- \`lembar.png\` — semua kandidat + tangga ukuran 64/32/16"
+            echo "- \`ikon.png\` — lapisan ikon Android (legacy, adaptive depan, monokrom, bulat)"
             echo "- \`logo-512.zip\` — PNG 512 tiap kandidat"
-            echo "- \`ikon-android.zip\` — mipmap tiap kerapatan + adaptive icon (\`mipmap-anydpi-v26\`)"
+            echo "- \`ikon-android.zip\` — salin isinya ke \`app/src/main/res/\`"
             echo
             echo "Commit \`${GITHUB_SHA:0:7}\` · $(date -u '+%d %b %Y %H:%M UTC')"
           } > catatan.md
           (cd keluaran && zip -qr ../logo-512.zip 512 && zip -qr ../ikon-android.zip android)
           gh release edit logo-terbaru --title "Logo Kahoon — kandidat" --notes-file catatan.md \
             || gh release create logo-terbaru --title "Logo Kahoon — kandidat" --notes-file catatan.md --target main
-          gh release upload logo-terbaru keluaran/lembar.png logo-512.zip ikon-android.zip --clobber
+          gh release upload logo-terbaru keluaran/lembar.png keluaran/ikon.png logo-512.zip ikon-android.zip --clobber
