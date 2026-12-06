@@ -78,9 +78,14 @@ jobs:
         run: |
           python3 - <<'PY'
           import pathlib, sys
-          kurang = [str(p) for p in pathlib.Path("keluaran").rglob("*.png") if p.stat().st_size < 400]
-          if kurang:
-              print("berkas terlalu kecil / kosong:", kurang); sys.exit(1)
+
+          # PNG 16 px wajar hanya ~200 B, jadi ukuran bukan penanda; yang diperiksa tanda tangan PNG.
+          def png_sah(p):
+              return p.open("rb").read(8) == b"\x89PNG\r\n\x1a\n"
+
+          rusak = [str(p) for p in pathlib.Path("keluaran").rglob("*.png") if not png_sah(p)]
+          if rusak:
+              print("PNG rusak:", rusak); sys.exit(1)
           wajib = [
               "keluaran/android/mipmap-anydpi-v26/ic_launcher.xml",
               "keluaran/android/values/colors.xml",
