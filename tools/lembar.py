@@ -3,6 +3,7 @@
 Pakai: python3 tools/lembar.py keluaran/lembar.svg src/*.svg
 Lalu render: rsvg-convert -w 1600 keluaran/lembar.svg -o keluaran/lembar.png
 """
+import base64
 import os
 import subprocess
 import sys
@@ -16,7 +17,8 @@ KOLOM = 3
 def png(svg: str, ukuran: int, tmp: str) -> str:
     tujuan = os.path.join(tmp, f"{os.path.basename(svg)}-{ukuran}.png")
     subprocess.run(["rsvg-convert", "-w", str(ukuran), "-h", str(ukuran), svg, "-o", tujuan], check=True)
-    return tujuan
+    # rsvg menolak merujuk berkas gambar eksternal saat merender SVG, jadi tanam sebagai data-URI.
+    return "data:image/png;base64," + base64.b64encode(open(tujuan, "rb").read()).decode("ascii")
 
 
 def main() -> None:
