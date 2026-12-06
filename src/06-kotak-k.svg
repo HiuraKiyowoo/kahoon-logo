@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Kahoon kotak K</title>
+  <defs>
+    <linearGradient id="kd" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7A5CF0"/>
+      <stop offset="1" stop-color="#E8548F"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#kd)" fill-rule="evenodd"
+        d="M112 64 H400 A48 48 0 0 1 448 112 V400 A48 48 0 0 1 400 448 H112 A48 48 0 0 1 64 400 V112 A48 48 0 0 1 112 64 Z
+           M156 132 H216 V244 L310 132 H390 L268 256 L390 380 H310 L216 268 V380 H156 Z"/>
+</svg>

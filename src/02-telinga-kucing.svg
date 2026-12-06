@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Kahoon telinga kucing</title>
+  <defs>
+    <mask id="mk2">
+      <rect width="512" height="512" fill="#000"/>
+      <g fill="#fff">
+        <path d="M164 120 H348 A88 88 0 0 1 436 208 V392 A88 88 0 0 1 348 480 H164 A88 88 0 0 1 76 392 V208 A88 88 0 0 1 164 120 Z"/>
+        <path d="M96 140 L126 52 Q140 26 154 52 L232 140 Z"/>
+        <path d="M280 140 L358 52 Q372 26 386 52 L416 140 Z"/>
+      </g>
+      <g fill="#000">
+        <path d="M132 132 L142 74 Q148 62 154 74 L190 132 Z"/>
+        <path d="M322 132 L358 74 Q364 62 370 74 L380 132 Z"/>
+        <path d="M204 236 V404 L356 320 Z"/>
+      </g>
+    </mask>
+  </defs>
+  <rect width="512" height="512" fill="#6C4FD8" mask="url(#mk2)"/>
+</svg>

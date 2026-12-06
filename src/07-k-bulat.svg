@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Kahoon k bulat tebal</title>
+  <g stroke="#E8548F" stroke-width="68" stroke-linecap="round" fill="none">
+    <path d="M160 96 L160 416"/>
+    <path d="M160 292 L318 152"/>
+    <path d="M160 292 L322 416"/>
+  </g>
+  <polygon points="196,246 196,352 312,299" fill="#6C4FD8"/>
+</svg>

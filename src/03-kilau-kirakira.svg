@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Kahoon kilau</title>
+  <defs>
+    <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7A5CF0"/><stop offset="1" stop-color="#E8548F"/>
+    </linearGradient>
+    <mask id="mk3">
+      <rect width="512" height="512" fill="#000"/>
+      <path fill="#fff" d="M164 64 H348 A96 96 0 0 1 444 160 V352 A96 96 0 0 1 348 448 H164 A96 96 0 0 1 68 352 V160 A96 96 0 0 1 164 64 Z"/>
+      <g fill="#000">
+        <path d="M204 186 V394 L370 290 Z"/>
+        <path d="M150 138 C155 174 162 181 198 186 C162 191 155 198 150 234 C145 198 138 191 102 186 C138 181 145 174 150 138 Z"/>
+        <path d="M372 148 C375 170 380 175 402 178 C380 181 375 186 372 208 C369 186 364 181 342 178 C364 175 369 170 372 148 Z"/>
+        <path d="M168 372 C170 386 173 389 187 391 C173 393 170 396 168 410 C166 396 163 393 149 391 C163 389 166 386 168 372 Z"/>
+      </g>
+    </mask>
+  </defs>
+  <rect width="512" height="512" fill="url(#gl)" mask="url(#mk3)"/>
+</svg>

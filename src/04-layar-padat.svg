@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Kahoon</title>
+  <path fill="#6C4FD8" fill-rule="evenodd"
+    d="M132 48 H380 A84 84 0 0 1 464 132 V275 Q464 297 448 313 L313 448 Q297 464 275 464 H132 A84 84 0 0 1 48 380 V132 A84 84 0 0 1 132 48 Z
+       M186 168 V348 L346 258 Z"/>
+</svg>

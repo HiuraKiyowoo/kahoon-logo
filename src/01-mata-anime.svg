@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Kahoon mata anime</title>
+  <defs>
+    <mask id="mk1">
+      <rect width="512" height="512" fill="#000"/>
+      <path fill="#fff" d="M164 64 H348 A96 96 0 0 1 444 160 V352 A96 96 0 0 1 348 448 H164 A96 96 0 0 1 68 352 V160 A96 96 0 0 1 164 64 Z"/>
+      <path fill="#000" d="M118 296 A138 92 0 1 1 394 296 A138 92 0 1 1 118 296 Z"/>
+      <path fill="#fff" d="M168 276 A88 88 0 1 0 344 276 A88 88 0 1 0 168 276 Z"/>
+      <path fill="#000" d="M200 242 A32 34 0 1 0 264 242 A32 34 0 1 0 200 242 Z"/>
+      <path fill="#000" d="M140 190 L200 138 L216 158 L156 210 Z"/>
+    </mask>
+  </defs>
+  <rect width="512" height="512" fill="#6C4FD8" mask="url(#mk1)"/>
+</svg>
